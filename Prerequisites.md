@@ -1,4 +1,4 @@
-# 1. Prerequisites
+# 1. What you'll need
 These prerequisites need to be installed on your system only once
 > Homebrew
 
