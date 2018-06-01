@@ -1,17 +1,20 @@
-BadgeScript
-——————————
+# 1. Parameters in script
+**ANDROID** = Path to the android directory starting from the BadgeScript folder
 
-# 1. Configuration
-ANDROID = Path to the android directory starting from the BadgeScript folder
-ANDROID_FILE_START = How to file icon filename start (leave blank to copy all mipmap files)
-ANDROID_FLAVOR = The flavor the badge will be applied to
+**ANDROID_FILE_START** = How to file icon filename start (leave blank to copy all mipmap files)
 
-IOS = Path to the iOS directory starting from the BadgeScript folder, going to the xcassets folder
-IOS_FILE_START= ow to file icon filename start (leave blank to copy all files)
-IOS_ICON_SET = Name of the icon set
-IOS_SCHEME = The scheme/build configuration name
+**ANDROID_FLAVOR** = The flavor the badge will be applied to
 
-FASTLANE_LANE = The name of the fastlane lane to use
+
+**IOS** = Path to the iOS directory starting from the BadgeScript folder, going to the xcassets folder
+
+**IOS_FILE_START**= ow to file icon filename start (leave blank to copy all files)
+
+**IOS_ICON_SET** = Name of the icon set
+
+**IOS_SCHEME** = The scheme/build configuration name
+
+**FASTLANE_LANE** = The name of the fastlane lane to use
 
 # 2. Usage
 1. Configure the variables in “1. Configuration” and FASTFILE.
@@ -28,12 +31,17 @@ Make sure you have a flavor and scheme setup in your Android/iOS project with th
 
 # 4. Prerequisites
 These prerequisites need to be installed on your system only once
-Homebrew
-Homebrew: rbenv
-Homebrew: ruby-build
-Homebrew: fastlane
-rbenv: 2.4.1
-fastlane: badge
+> Homebrew
+
+> Homebrew: rbenv
+
+> Homebrew: ruby-build
+
+> Homebrew: fastlane
+
+> rbenv: 2.4.1
+
+> fastlane: badge
 
 # 5. Steps to install prerequisites
 > /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
@@ -42,29 +50,41 @@ fastlane: badge
 
 > ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
 > brew update
+
 > brew install openssl
+
 > brew install rbenv
-`brew install ruby-build
+
+> brew install ruby-build
+
 > rbenv init
+
 > RUBY_CONFIGURE_OPTS="--with-lib-dir=$(brew --prefix openssl)/lib --with-include-dir=$(brew --prefix openssl)/include" rbenv install 2.4.1
+
 > rbenv global 2.4.1
 
 
 Add following lines to $HOME/.bash_profile, this way the system ruby is masked:
-export PATH="$HOME/.rbenv/bin:/usr/local/opt/openssl/bin:$PATH"
-eval "$(rbenv init -)"
+> export PATH="$HOME/.rbenv/bin:/usr/local/opt/openssl/bin:$PATH"
 
-Reboot your machine
-gem update
-gem install fastlane
-fastlane add_plugin badge
+> eval "$(rbenv init -)"
+
+**Reboot your machine**
+
+> gem update
+
+> gem install fastlane
+
+> fastlane add_plugin badge
 
 # 6. Android flavor example
+```
 buildTypes {
     beta {
         debuggable true
     }
 }
+```
 
 Copy the default main/res/mipmap-* folders to beta/res/mipmap-*
 
@@ -91,12 +111,14 @@ Release: AppIcon (so no .*** here!)
 - Replace the beta in the paths (glob) by your chosen scheme/flavor name
 - Adjust the paths (glob) to fit your project name and structure
 
+```
 lane :beta do
   add_badge(
    glob: "/move-to-cure-android/app/src/beta/res/mipmap-*dpi/*.{png,PNG}")
 add_badge(
    glob: "/move-to-cure-ios/MoveToCure-iOS/Assets.xcassets/AppIcon.beta.appiconset/*.{png,PNG}")
 end
+```
 
 The fastfile is in the fastlane folder included in this zip, place the folder in the root of your project with the script.
 ￼
