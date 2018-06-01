@@ -27,57 +27,9 @@ We will name the flavours/schemes “beta” in these examples.
 # 3. How it works
 BadgeScript copies the original icon files to the “beta” flavor/scheme folders and then adds a “BETA” badge to them.
 
-Make sure you have a flavor and scheme setup in your Android/iOS project with the appropriate name (see examples in 6 and 7).
+Make sure you have a flavor and scheme setup in your Android/iOS project with the appropriate name (see examples in 4 and 5).
 
-# 4. Prerequisites
-These prerequisites need to be installed on your system only once
-> Homebrew
-
-> Homebrew: rbenv
-
-> Homebrew: ruby-build
-
-> Homebrew: fastlane
-
-> rbenv: 2.4.1
-
-> fastlane: badge
-
-# 5. Steps to install prerequisites
-> /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-
-> xcode-select --install
-
-> ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
-> brew update
-
-> brew install openssl
-
-> brew install rbenv
-
-> brew install ruby-build
-
-> rbenv init
-
-> RUBY_CONFIGURE_OPTS="--with-lib-dir=$(brew --prefix openssl)/lib --with-include-dir=$(brew --prefix openssl)/include" rbenv install 2.4.1
-
-> rbenv global 2.4.1
-
-
-Add following lines to $HOME/.bash_profile, this way the system ruby is masked:
-> export PATH="$HOME/.rbenv/bin:/usr/local/opt/openssl/bin:$PATH"
-
-> eval "$(rbenv init -)"
-
-**Reboot your machine**
-
-> gem update
-
-> gem install fastlane
-
-> fastlane add_plugin badge
-
-# 6. Android flavor example
+# 4. Android flavor example
 ```
 buildTypes {
     beta {
@@ -90,7 +42,7 @@ Copy the default main/res/mipmap-* folders to beta/res/mipmap-*
 
 Note: Android drawable xml icons will be used instead of the bitmap icons!
 
-# 7. iOS scheme example
+# 5. iOS scheme example
 Full info:
 https://engineering.circle.com/different-app-icons-for-your-ios-beta-dev-and-release-builds-af4d209cdbfd
 
@@ -107,7 +59,7 @@ Test: AppIcon.test
 Release: AppIcon (so no .*** here!)
 …
 
-# 8. Configure your fastlane Fastfile
+# 6. Configure your fastlane Fastfile
 - Replace the beta in the paths (glob) by your chosen scheme/flavor name
 - Adjust the paths (glob) to fit your project name and structure
 
