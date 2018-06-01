@@ -54,9 +54,14 @@ In short:
 - Go to Asset Compiler - Options and find Asset Catalog App Icon Set Name
 Set the value to AppIcon${BUNDLE_ID_SUFFIX}
 - In your xcassets, create an App Icon set for each category.
+
 Beta: AppIcon.beta
+
 Test: AppIcon.test
+
 Release: AppIcon (so no .*** here!)
+
+Make sure you copy the Contents.json of the original appiconset your new appiconset folder(s) so the icons load in to the icon set.
 …
 
 # 6. Configure your fastlane Fastfile
