@@ -71,6 +71,3 @@ add_badge(
    glob: "/move-to-cure-ios/MoveToCure-iOS/Assets.xcassets/AppIcon.beta.appiconset/*.{png,PNG}")
 end
 ```
-
-The fastfile is in the fastlane folder included in this zip, place the folder in the root of your project with the script.
-￼
