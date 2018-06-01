@@ -20,25 +20,24 @@
 1. Configure the variables in “1. Configuration” and FASTFILE.
 2. run the script
 
-If you get new icons, place them in the original mipmap/appicon folder (not in the beta or the flavor/scheme name you chose!) and run the script again.
-
-We will name the flavours/schemes “beta” in these examples.
+If you get new icons, place them in the original mipmap/appicon folder (not in the flavor/scheme name you chose!) and run the script again.
 
 # 3. How it works
-BadgeScript copies the original icon files to the “beta” flavor/scheme folders and then adds a “BETA” badge to them.
+BadgeScript copies the original icon files to the flavor/scheme folders and then adds a badge to them.
 
 Make sure you have a flavor and scheme setup in your Android/iOS project with the appropriate name (see examples in 4 and 5).
 
 # 4. Android flavor example
+Use the debug build type (or any other name)
 ```
 buildTypes {
-    beta {
+    debug {
         debuggable true
     }
 }
 ```
 
-Copy the default main/res/mipmap-* folders to beta/res/mipmap-*
+Copy the default main/res/mipmap-* folders to debug/res/mipmap-*
 
 Note: Android drawable xml icons will be used instead of the bitmap icons!
 
@@ -47,19 +46,19 @@ Full info:
 https://engineering.circle.com/different-app-icons-for-your-ios-beta-dev-and-release-builds-af4d209cdbfd
 
 In short:
-- Create a Beta build configuration
-- Create a Beta scheme that uses the Beta build configuration
+- Create a Debug (or different name) build configuration
+- Create a Debug scheme that uses the Debug build configuration
 - Add user-defined setting in target build settings called “BUNDLE_ID_SUFFIX”
-- BUNDLE_ID SUFFIX values: Beta = .beta, Release = leave empty, Test = .test, …
+- BUNDLE_ID SUFFIX values: Debug = .Debug, Release = leave empty, Test = .test, …
 - Go to Asset Compiler - Options and find Asset Catalog App Icon Set Name
 
 Set the value to 
 > AppIcon${BUNDLE_ID_SUFFIX}
 - In your xcassets, create an App Icon set for each category.
 
-Beta: AppIcon.beta
+Debug: AppIcon.Debug
 
-Test: AppIcon.test
+Test: AppIcon.Debug
 
 Release: AppIcon (so no .*** here!)
 
@@ -67,14 +66,14 @@ Make sure you copy the Contents.json of the original appiconset your new appicon
 …
 
 # 6. Configure your fastlane Fastfile
-- Replace the beta in the paths (glob) by your chosen scheme/flavor name
-- Adjust the paths (glob) to fit your project name and structure
+- Replace paths so they fit your project, starting at where the script is located
+- Do not forget to replace the flavor/scheme name
 
 ```
-lane :beta do
+lane :debugMyApp do
   add_badge(
-   glob: "/move-to-cure-android/app/src/beta/res/mipmap-*dpi/*.{png,PNG}")
+   glob: "/Android/app/src/debug/res/mipmap-*dpi/*.{png,PNG}", alpha:true)
 add_badge(
-   glob: "/move-to-cure-ios/MoveToCure-iOS/Assets.xcassets/AppIcon.beta.appiconset/*.{png,PNG}")
+   glob: "/iOS/BadgeApp/BadgeApp/Assets.xcassets/AppIcon.Debug.appiconset/*.{png,PNG}", alpha:true)
 end
 ```
