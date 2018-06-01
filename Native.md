@@ -52,7 +52,9 @@ In short:
 - Add user-defined setting in target build settings called “BUNDLE_ID_SUFFIX”
 - BUNDLE_ID SUFFIX values: Beta = .beta, Release = leave empty, Test = .test, …
 - Go to Asset Compiler - Options and find Asset Catalog App Icon Set Name
-Set the value to AppIcon${BUNDLE_ID_SUFFIX}
+
+Set the value to 
+> AppIcon${BUNDLE_ID_SUFFIX}
 - In your xcassets, create an App Icon set for each category.
 
 Beta: AppIcon.beta
