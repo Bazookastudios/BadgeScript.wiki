@@ -1,1 +1,1 @@
-Welcome to the BadgeScript wiki!
+Questions? Ask Glenn.
